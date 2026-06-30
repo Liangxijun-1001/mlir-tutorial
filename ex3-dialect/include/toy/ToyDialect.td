@@ -4,8 +4,8 @@
 include "mlir/IR/OpBase.td"
 
 def ToyDialect : Dialect {
-  let name = "toy";
-  let cppNamespace = "::toy";
+  let name = "toy"; // Dialect名字
+  let cppNamespace = "::toy"; // cpp 命名空间
   let summary = "Toy Dialect";
 }
 

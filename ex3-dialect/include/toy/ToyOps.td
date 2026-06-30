@@ -7,7 +7,7 @@ include "mlir/Interfaces/SideEffectInterfaces.td"
 
 // mnemonic 指名字
 class ToyOp<string mnemonic, list<Trait> traits = []> :
-  Op<ToyDialect, mnemonic, traits>;
+  Op<ToyDialect, mnemonic, traits>; //第一个参数告诉ToyOp属于ToyDialect方言
 
 // Pure 是 Trait，表示没有 SideEffect 的纯函数
 def AddOp : ToyOp<"add", [Pure]> {

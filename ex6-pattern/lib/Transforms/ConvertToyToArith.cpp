@@ -19,6 +19,8 @@ using namespace mlir;
 using namespace llvm;
 using namespace toy;
 
+
+// 把 toy.add (多输入) 转换成 arith.addi 的二元链式计算
 struct AddOpPat: OpRewritePattern<AddOp> {
   using OpRewritePattern<AddOp>::OpRewritePattern;
   LogicalResult matchAndRewrite(AddOp op, PatternRewriter & rewriter) const {
@@ -47,7 +49,6 @@ struct ConstantOpPat: OpRewritePattern<ConstantOp> {
     return success();
   }
 };
-
 struct ConvertToyToArithPass : toy::impl::ConvertToyToArithBase<ConvertToyToArithPass> {
   using toy::impl::ConvertToyToArithBase<ConvertToyToArithPass>::ConvertToyToArithBase;
   void getDependentDialects(DialectRegistry &registry) const final {
