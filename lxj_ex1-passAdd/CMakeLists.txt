@@ -19,8 +19,8 @@ include(AddMLIR)
 include(HandleLLVMOptions)
 
 include_directories(${MLIR_INCLUDE_DIRS} ${LLVM_INCLUDE_DIRS})
-include_directories(${PROJECT_SOURCE_DIR}/include)
-include_directories(${PROJECT_BINARY_DIR}/include)
+include_directories(${PROJECT_SOURCE_DIR}/include) # 为了能直接找到Pass的头文件目录
+include_directories(${PROJECT_BINARY_DIR}/include) # 同上
 add_subdirectory(include)
 add_subdirectory(lib)
-# add_subdirectory(tools)
+add_subdirectory(tools)

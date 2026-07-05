@@ -5,4 +5,6 @@ target_link_libraries(
   MLIRParser
   MLIRFuncDialect
   MLIRArithDialect
+  MLIRTensorDialect
+  MLIRLinalgDialect
 )

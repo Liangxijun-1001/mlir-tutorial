@@ -96,8 +96,8 @@ affine::AffineForOp replaceForOpWithNewSignature(OpBuilder &builder,
 
   auto newLoop = builder.create<affine::AffineForOp>(
       loop.getLoc(), loop.getLowerBoundOperands(), loop.getLowerBoundMap(),
-      loop.getUpperBoundOperands(), loop.getUpperBoundMap(),
-      loop.getStepAsInt(), operands);
+      loop.getUpperBoundOperands(), loop.getUpperBoundMap(),loop.getStep(),
+      operands);
   newLoop.getBody()->erase();
 
   newLoop.getRegion().getBlocks().splice(
